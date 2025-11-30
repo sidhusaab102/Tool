@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Image Optimizer Tool</title>
+  <meta name="description" content="Free tool to resize, compress, and optimize images for performance. Select size, adjust quality, and download instantly.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO best practices -->
+  <meta name="keywords" content="image, optimizer, resize, compress, free online, SEO, tool">
+  <!-- Place for structured data, sitemap, and robots.txt on your server -->
+  <style>
+    body { font-family: Arial, sans-serif; }
+    #ads { margin: 20px 0; text-align: center; }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <h1>Resize & Optimize Your Image</h1>
+  <form id="imgForm">
+    <input type="file" accept="image/*" id="inputImage" required>
+    <label>Width: <input type="number" id="width" placeholder="Auto"></label>
+    <label>Height: <input type="number" id="height" placeholder="Auto"></label>
+    <button type="submit">Optimize Now</button>
+  </form>
+  <div id="output"></div>
+  <div id="ads">
+    <!-- Adsense placeholder; Ad Unit ID inserted via client-side JS or server config -->
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-xxxxxxxxxxxx"
+         data-ad-slot="xxxxxxxxxx"
+         data-ad-format="auto"></ins>
+  </div>
+  <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+  <script>
+    // Dynamic AdSense ID update (optional, via config/UI)
+    function setAdUnit(adClient, adSlot) {
+      const ad = document.querySelector('.adsbygoogle');
+      ad.setAttribute('data-ad-client', adClient);
+      ad.setAttribute('data-ad-slot', adSlot);
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    }
+    // Example use: setAdUnit('ca-pub-yourid', 'adslotid');
+
+    // Image resize and optimize
+    document.getElementById('imgForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const file = document.getElementById('inputImage').files[0];
+      const width = parseInt(document.getElementById('width').value) || null;
+      const height = parseInt(document.getElementById('height').value) || null;
+      if (!file) return;
+      const img = new Image();
+      img.src = URL.createObjectURL(file);
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        let w = width || img.width;
+        let h = height || img.height;
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        canvas.toBlob(function(blob) {
+          const output = document.getElementById('output');
+          output.innerHTML = '';
+          const url = URL.createObjectURL(blob);
+          const optimizedImg = document.createElement('img');
+          optimizedImg.src = url;
+          optimizedImg.alt = 'Optimized image';
+          output.appendChild(optimizedImg);
+          const download = document.createElement('a');
+          download.href = url;
+          download.download = 'optimized-image.jpg';
+          download.innerText = 'Download Optimized Image';
+          output.appendChild(download);
+        }, 'image/jpeg', 0.8); // compression quality: 0.8
+      };
+    };
+  </script>
+</body>
+</html>
